@@ -1,0 +1,11 @@
+[landrun:warn] 2026/12/20 18:44:37 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+'SD4.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.correction_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.selberg_of_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.change_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.gauss_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SD4.short_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

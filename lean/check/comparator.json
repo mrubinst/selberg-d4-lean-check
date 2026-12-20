@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SD4Challenge",
+  "solution_module": "SelbergD4.Main",
+  "theorem_names": ["SD4.main"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

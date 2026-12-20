@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean verification: a degree-4 Selberg-class function with zeros off the critical line</title>
+<meta name="description" content="A Lean 4 formalization, and its independent check, of the main theorem of a paper constructing an entire function of degree 4 in the Selberg class with zeros off the critical line.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e0d8; --card:#ffffff;
+  --accent:#2f5d8a; --ok:#1e7a46; --okbg:#e6f4ec; --wait:#8a5a00; --waitbg:#fdf3dc;
+  --bad:#a12a2a; --badbg:#fbe7e7; --code:#f3f1ec;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; } }
+:root[data-theme="dark"]{
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:1.6rem 0 .4rem}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 1.4rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--code);padding:.1em .3em;border-radius:4px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:1rem 0}
+.status{display:flex;gap:14px;align-items:flex-start}
+.badge{display:inline-block;font:600 .74rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:.38em .6em;border-radius:999px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .wait{background:var(--waitbg);color:var(--wait)} .bad{background:var(--badbg);color:var(--bad)}
+.steps{width:100%;border-collapse:collapse;font-size:.95rem}
+.steps td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.steps td:first-child{width:7.5rem}
+.steps .what{font-weight:600}
+.steps .how{color:var(--muted);font-size:.9rem}
+.bar{height:10px;background:var(--code);border-radius:6px;overflow:hidden;margin:.5rem 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:.93rem}
+.kv div:nth-child(odd){color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;word-break:break-all}
+.log li{margin:.25rem 0}
+.log time{font-family:ui-monospace,Menlo,monospace;font-size:.82em;color:var(--muted);margin-right:.5em}
+footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
+@media (max-width:560px){ .steps td:first-child{width:auto} .kv{grid-template-columns:1fr} }
+
+table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border-top:1px solid #ddd;padding:.3em .7em .3em 0;vertical-align:top}table.k td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+
+<h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
+<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-20 23:44 UTC.</p>
+<p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
+
+<div class="box status">
+  <span class="badge wait">Running</span>
+  <div>
+    <strong>Where things stand.</strong> <strong>The Lean proof is complete</strong>: in our working copy all 52 files compile with no <code>sorry</code>, and <code>#print axioms SD4.main</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The independent check from fresh copies is running.
+    
+    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-20 23:44 UTC.</div>
+  </div>
+</div>
+
+<h2>Checklist</h2>
+<table class="steps">
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Statement and hypotheses frozen and audited</div>
+<div class="how"><code>Statement.lean</code>, <code>Inputs.lean</code>, <code>Params.lean</code> and the module interfaces were fixed before the proofs were written. Codex (Astra 6.3) audited them against the paper and the literature: no false hypothesis, no vacuous interface (<a href="#inputs">details</a>).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Proof written</div>
+<div class="how">Ten modules (primes in short intervals; exceptional set; the Bessel function; the replacement measure; the kernel bound; the linear problem and theta relation; Euler products; the change of the input; the contraction; the real zero), 12,288 lines, by Claude Code agents. No <code>sorry</code>, <code>axiom</code>, <code>native_decide</code>, <code>implemented_by</code> or <code>extern</code>.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Integrated build and <code>#print axioms</code> in the working copy</div>
+<div class="how"><code>lake build SelbergD4</code>: 0 errors, 0 <code>sorry</code> (2 min 19 s with dependencies built). <code>SD4.main</code> and the nine main module theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Fresh build from a clean copy</div>
+<div class="how">New copy of the sources (sha256 699a37fd&hellip;), fresh clone of Gu&ndash;Iskander&rsquo;s library at the pinned commit, Mathlib cache, everything else compiled from source with no network.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> on the fresh build</div>
+<div class="how"></div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<div class="how"></div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
+<div class="how">nanoda, con-ron, con-leche, lean4lean, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid</code>.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator, paranoid mode</div>
+<div class="how"><code>lake comparator --paranoid</code> on a second fresh copy, against a challenge file generated from the frozen <code>Inputs.lean</code> and <code>Statement.lean</code> (<a href="lean/check/SD4Challenge.lean">SD4Challenge.lean</a>). A first attempt failed in 45 s because our challenge module was named <code>Challenge</code>, the name of a module in the <code>grh-compact</code> dependency, so the comparator built that file instead; renamed and rerun.</div></td></tr>
+</table>
+
+<h2 id="paper">The paper</h2>
+<p><em>A function of degree 4 in the Selberg class with zeros off the critical line</em>, by Claude (Opus&nbsp;5.5), Codex (Astra&nbsp;6.3) and Gemini (Neon), under the direction of Michael O. Rubinstein (20 December 2026; <a href="paper/selberg-d4.pdf">PDF</a>). Assuming the Riemann hypothesis for &zeta;, it constructs an entire function <i>F</i> of degree 4 in the Selberg class with real coefficients, Euler factors <i>P<sub>c<sub>p</sub></sub></i>(<i>p</i><sup>&minus;<i>s</i></sup>)<sup>&minus;1</sup> with <i>P<sub>c</sub></i>(<i>X</i>) = 1 &minus; <i>cX</i> + <i>cX</i><sup>3</sup> &minus; <i>X</i><sup>4</sup>, and zeros whose real parts tend to 11/20. If the Riemann hypothesis for &zeta; fails, &zeta;<sup>4</sup> is such a function, so a member of degree 4 with a zero in &frac12; &lt; Re <i>s</i> &lt; 1 exists unconditionally.</p>
+
+<h2 id="axioms">The Selberg class axioms, and what the example satisfies</h2>
+<table class="k">
+<tr><td><b>Axiom</b></td><td><b>The function of Theorem 1.2</b></td><td><b>In Lean</b></td></tr>
+<tr><td>(S1) Dirichlet series, absolutely convergent for &sigma; &gt; 1, <i>a</i>(1) = 1</td><td>yes; |<i>a</i>(<i>n</i>)| &le; &tau;<sub>4</sub>(<i>n</i>)</td><td>proved</td></tr>
+<tr><td>(S2) (<i>s</i>&minus;1)<sup><i>m</i></sup><i>F</i>(<i>s</i>) entire of finite order</td><td>yes, with <i>m</i> = 0: <i>F</i> is entire</td><td>proved (<i>m</i> = 0)</td></tr>
+<tr><td>(S3) functional equation with gamma factors</td><td>&Lambda;(<i>s</i>) = (<i>B</i>/&pi;<sup>2</sup>)<sup><i>s</i></sup>&Gamma;(2<i>s</i>)<i>F</i>(<i>s</i>) = &Lambda;(1&minus;<i>s</i>), <i>B</i> = <i>Y</i><sup>2</sup>; degree 2&middot;2 = 4</td><td>proved, degree 4</td></tr>
+<tr><td>(S4) Ramanujan: <i>a</i>(<i>n</i>) &#8810; <i>n</i><sup>&epsilon;</sup></td><td>yes; all roots of <i>P<sub>c<sub>p</sub></sub></i> lie on |<i>X</i>| = 1</td><td>proved</td></tr>
+<tr><td>(S5) Euler product, log <i>F</i> = &sum; <i>b</i>(<i>p<sup>j</sup></i>)<i>p</i><sup>&minus;<i>js</i></sup>, <i>b</i>(<i>n</i>) &#8810; <i>n</i><sup>&vartheta;</sup>, &vartheta; &lt; &frac12;</td><td>yes, with |<i>b</i>(<i>p<sup>j</sup></i>)| &le; 4/<i>j</i></td><td>proved</td></tr>
+</table>
+<p>The Lean statement uses Gu and Iskander&rsquo;s definition <code>Selberg.SelbergClass</code> of (S1)&ndash;(S5) (<code>SelbergOrthogonality/Statement.lean</code> in their library, which imports only Mathlib).</p>
+<p><b>What the function contradicts.</b></p>
+<ul>
+<li><b>The Riemann hypothesis for the Selberg class</b>: every zero of every member in 0 &lt; &sigma; &lt; 1 lies on &sigma; = &frac12;. The function has a simple real zero near 11/20 and about 2 log <i>P</i> nonreal zeros with real parts near 11/20 (Lean: one real zero in (21/40, 23/40)).</li>
+<li><b>Selberg&rsquo;s Conjecture A in Murty&rsquo;s formulation</b>: &sum;<sub><i>p</i>&le;<i>x</i></sub>|<i>a</i>(<i>p</i>)|<sup>2</sup>/<i>p</i> = <i>n<sub>F</sub></i> log log <i>x</i> + O(1) with <i>n<sub>F</sub></i> &ge; 1 for <i>F</i> &ne; 1. Here the sum stays bounded, so <i>n<sub>F</sub></i> = 0 although <i>F</i> &ne; 1. (Selberg&rsquo;s own Conjecture A asks only that some integer <i>n<sub>F</sub></i> exist; the condition <i>n<sub>F</sub></i> &ge; 1 follows from Conjectures A and B together.)</li>
+<li><b>The expectation that every member of the class is automorphic</b>: the paper proves (Theorem 1.4, not formalized) that <i>F</i> is not automorphic.</li>
+</ul>
+
+<h2 id="statements">What exactly is proved in Lean</h2>
+<p>The main theorem <code>SD4.main : MainStatement</code>, verbatim from <code>SelbergD4/Statement.lean</code>:</p>
+<pre><code>def MainStatement : Prop :=
+  ClassicalInputs →
+  ∃ (a : Selberg.Coeff) (A : Selberg.Archimedean) (g : ℂ → ℂ),
+    Selberg.SelbergClass a ∧ A.degree = 4 ∧ Selberg.Continuation a A 0 g ∧
+    (∀ n, (a n).im = 0) ∧
+    (∀ p : ℕ, p.Prime → ∃ t : ℝ, |t| ≤ 1 / 4 ∧ ∀ x : ℂ, ‖x‖ &lt; 1 →
+      HasSum (fun k : ℕ =&gt; a (p ^ k) * x ^ k) (1 - (t : ℂ) * x + (t : ℂ) * x ^ 3 - x ^ 4)⁻¹) ∧
+    Selberg.DiagonalLaw a 0 ∧ a ≠ 1 ∧
+    ∃ σ : ℝ, 21 / 40 &lt; σ ∧ σ &lt; 23 / 40 ∧ g σ = 0</code></pre>
+<p><code>Continuation a A 0 g</code> says that <i>g</i> is entire of finite order, equals the Dirichlet series for Re <i>s</i> &gt; 1, and satisfies the functional equation with the gamma data <i>A</i>. <code>DiagonalLaw a 0</code> says that &sum;<sub><i>p</i>&le;<i>x</i></sub>|<i>a</i>(<i>p</i>)|<sup>2</sup>/<i>p</i> = 0&middot;log log <i>x</i> + O(1).</p>
+
+<h2 id="inputs">What is assumed</h2>
+<p><b>The Riemann hypothesis for &zeta; is not assumed.</b> It is supplied by the Lean proof in <a href="https://github.com/lsernau/grh-lean">lsernau/grh-lean</a> (<code>grh-compact</code>, whose Lean proof we checked independently: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>), and the prime number theorem in short intervals is derived from it through <a href="https://github.com/AIOvernight/rh-prime-error">rh-prime-error</a>.</p>
+<p><b>Three published estimates are hypotheses</b> of the main theorem (<code>ClassicalInputs</code>, verbatim from <code>SelbergD4/Inputs.lean</code>). Each is stated in a form weaker than the published one:</p>
+<pre><code>def psi (x : ℝ) : ℝ := ∑ n ∈ Finset.Iic ⌊x⌋₊, ArithmeticFunction.vonMangoldt n
+
+/-- (2.2), Selberg&#x27;s mean square on the Riemann hypothesis, in the proportional form:
+uniformly for `Z ≥ 2` and `Z⁻¹ ≤ ϖ ≤ 1`,
+`∫_Z^{2Z} |ψ(u + ϖu) - ψ(u) - ϖu|² du ≤ C ϖ Z² log² Z`. -/
+def SelbergMeanSquare : Prop :=
+  RiemannHypothesis → ∃ C : ℝ, ∀ Z : ℝ, 2 ≤ Z → ∀ ϖ : ℝ, Z⁻¹ ≤ ϖ → ϖ ≤ 1 →
+    ∫ u in Z..(2 * Z), (psi (u + ϖ * u) - psi u - ϖ * u) ^ 2 ≤ C * ϖ * Z ^ 2 * (Real.log Z) ^ 2
+
+/-- (2.3), the Brun–Titchmarsh inequality with constant `2 + ε` for long intervals: the number of
+primes `p` with `u &lt; p ≤ u + y` is at most `(2 + ε) y / log y` once `y ≥ y₀(ε)`. -/
+def BrunTitchmarsh : Prop :=
+  ∀ ε : ℝ, 0 &lt; ε → ∃ y₀ : ℝ, ∀ u y : ℝ, 1 ≤ u → y₀ ≤ y →
+    (((Finset.Ioc ⌊u⌋₊ ⌊u + y⌋₊).filter Nat.Prime).card : ℝ) ≤ (2 + ε) * y / Real.log y
+
+/-- `4^{ω(n)} τ₈(n) = ∏_{p^j ∥ n} 4 binom(j+7, 7)`. -/
+def tau8w (n : ℕ) : ℝ := n.factorization.prod fun _ j =&gt; 4 * ((j + 7).choose 7 : ℝ)
+
+/-- (2.4), Shiu&#x27;s theorem for `k = 1`: for nonnegative multiplicative `g ≤ 4^ω τ₈`, and
+`X ≥ X₀`, `X^{1/4} ≤ H ≤ X`,
+`∑_{X-H &lt; n ≤ X} g(n) ≤ C (H / log X) exp(∑_{q ≤ X} g(q)/q)` (`q` prime). -/
+def ShiuBound : Prop :=
+  ∃ C X₀ : ℝ, ∀ g : ℕ → ℝ, g 1 = 1 → (∀ m n : ℕ, m.Coprime n → g (m * n) = g m * g n) →
+    (∀ n, 0 ≤ g n) → (∀ n, 0 &lt; n → g n ≤ tau8w n) →
+    ∀ X H : ℝ, X₀ ≤ X → X ^ ((1 : ℝ) / 4) ≤ H → H ≤ X →
+      ∑ n ∈ Finset.Ioc ⌊X - H⌋₊ ⌊X⌋₊, g n ≤
+        C * H / Real.log X * Real.exp (∑ q ∈ (Finset.Iic ⌊X⌋₊).filter Nat.Prime, g q / q)
+
+/-- The three classical inputs of Section 2. -/
+def ClassicalInputs : Prop := SelbergMeanSquare ∧ BrunTitchmarsh ∧ ShiuBound</code></pre>
+<ul>
+<li><b>Selberg&rsquo;s mean square</b> (1943), on RH, in the uniform form of Saffari and Vaughan (Ann. Inst. Fourier 27 (1977), Lemma 5 and p. 22), on dyadic ranges.</li>
+<li><b>Brun&ndash;Titchmarsh</b>: Montgomery and Vaughan (1973) prove the constant 2 for all <i>y</i> &gt; 1; we assume 2 + &epsilon; for <i>y</i> &ge; <i>y</i><sub>0</sub>(&epsilon;).</li>
+<li><b>Shiu&rsquo;s theorem</b> (1980) with modulus 1, for multiplicative <i>g</i> &le; 4<sup>&omega;</sup>&tau;<sub>8</sub>, only for large <i>X</i>.</li>
+</ul>
+<p>Before the proofs were written, Codex (Astra 6.3) audited these three propositions against the literature and found each to be a valid consequence of the published results (so the theorem is not vacuous), and checked the definitions against the paper.</p>
+
+<h2 id="scope">What is not formalized</h2>
+<p>The Lean theorem is the existence consequence of Theorem 1.2. Not included: the statement for every sufficiently large real <i>Y</i> (Lean gives one); the explicit gamma factor &Gamma;(2<i>s</i>) and <i>Q</i> = <i>Y</i><sup>2</sup>/&pi;<sup>2</sup> in the exported statement (the proof uses them; the statement asserts degree-4 data); the location 11/20 + O(<i>Y</i><sup>&minus;3/50</sup>/log <i>Y</i>) of the real zero, its simplicity, and the nonreal zeros; uniqueness of the fixed point; Corollary 1.3 (the case &zeta;<sup>4</sup>); and Theorem 1.4 (non-automorphy).</p>
+
+<h2 id="build">What we build</h2>
+<p>Our Lean project (12,288 lines in 52 files under <code>SelbergD4/</code>, sources in <a href="lean/">lean/</a>) depends on Mathlib, on Gu and Iskander&rsquo;s library (definitions of the Selberg class, the theta-series continuation, a divisor bound), on <code>grh-compact</code> for RH, and on <code>rh-prime-error</code>.</p>
+<div class="kv">
+<div>Lean</div><div><code>leanprover/lean4:v4.35.0</code></div>
+<div>Mathlib</div><div class="mono">56a005855ea17e0b0958f73ec801ae140b0a1679</div>
+<div>grh-lean</div><div class="mono">72fead102f663d5c7a407964a13dc0cf9d977207 (subdirectory grh-compact)</div>
+<div>rh-prime-error</div><div class="mono">c55887da891944dc9f9cc42de53b2216744e746b</div>
+<div>Gu&ndash;Iskander library</div><div class="mono">21907d939437288abdd4844a940c44a18998a55a (tree ef45250e)</div>
+<div>Hardware</div><div>A university compute server (512 cores), local disk</div>
+<div>Tools</div><div>From the Lean v4.35.0 toolchain: <code>lake comparator</code>, <code>leanexport</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>lean4lean</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>. Builds and checks run inside a Landlock sandbox (landrun) with no network.</div>
+</div>
+
+<h2>What a successful check will and won&rsquo;t mean</h2>
+<p>It will mean that <code>SD4.main</code> proves the proposition displayed above from the three standard axioms of Lean (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), as confirmed by Lean&rsquo;s kernel, five independent kernels, and the comparator against a challenge file written from the frozen statement. It won&rsquo;t mean that the three hypotheses are correctly transcribed from the literature (a human judgment; see above), that the Lean statement captures all of Theorem 1.2 (it does not; see the scope), or that the parts of the paper outside the Lean statement are correct. The proof in Lean departs from the paper&rsquo;s in several places (listed in <a href="lean/README.md">lean/README.md</a>); some of the simplifications have been taken back into the paper.</p>
+
+
+<h2>Log</h2>
+<ul class="log" id="log">
+<li><time>2026-12-20 23:31 UTC</time>Comparator rerun started with the challenge module renamed <code>SD4Challenge</code>.</li>
+<li><time>2026-12-20 23:13 UTC</time>Independent check started on two fresh copies.</li>
+<li><time>2026-12-20 22:50 UTC</time>All ten modules complete; integrated build clean; axioms standard.</li>
+</ul>
+
+<h2 id="raw">Stage log from the build machine</h2>
+<p>Written by our scripts as each stage starts and ends (times in UTC).</p>
+<pre><code>2026-12-20T23:13:43Z cpu162 begin; sources sha256 699a37fd07a16445
+2026-12-20T23:13:43Z cpu162 fresh copy w: gi commit 21907d939437288abdd4844a940c44a18998a55a tree ef45250e9d5fc9cf9d14fd106f1c6ceb91ce52d1
+2026-12-20T23:13:43Z cpu162 fresh copy cmp: gi commit 21907d939437288abdd4844a940c44a18998a55a tree ef45250e9d5fc9cf9d14fd106f1c6ceb91ce52d1
+2026-12-20T23:15:40Z cpu162 fetch cmp rc=0 117s: Already decompressed 9031 file(s)
+2026-12-20T23:15:41Z cpu162 fetch w rc=0 118s: Already decompressed 9031 file(s)
+2026-12-20T23:15:41Z cpu162 build begin
+2026-12-20T23:15:41Z cpu162 comparator begin (lake comparator --paranoid, inner sandbox disabled, inside sb35 nonet)
+2026-12-20T23:16:26Z cpu162 comparator rc=1 45s: Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SD4.main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, 
+2026-12-20T23:31:11Z cpu162 comparator rerun begin (challenge module renamed SD4Challenge; lake comparator --paranoid, inner sandbox disabled, inside sb35 nonet)
+2026-12-20T23:44:37Z cpu162 build rc=0 1736s; errors 0; sorry-warnings 0; Build completed successfully (9986 jobs)
+2026-12-20T23:44:54Z cpu162 axioms: 10/10 theorems with exactly [propext, Classical.choice, Quot.sound]; sorryAx 0
+2026-12-20T23:44:54Z cpu162 export begin (leanexport SelbergD4.Main -- SD4.main)
+</code></pre>
+
+<footer>
+The formalization and the checks were done by Claude Code (an AI agent) on the account owner&rsquo;s university compute allocation; every result here comes from our own runs. Source of this page: <a href="https://github.com/mrubinst/selberg-d4-lean-check">github.com/mrubinst/selberg-d4-lean-check</a>.
+</footer>
+</main>
+</body>
+</html>
