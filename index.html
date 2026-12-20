@@ -58,15 +58,15 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
-<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-20 23:44 UTC.</p>
+<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-20 23:46 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
 
 <div class="box status">
   <span class="badge wait">Running</span>
   <div>
-    <strong>Where things stand.</strong> <strong>The Lean proof is complete</strong>: in our working copy all 52 files compile with no <code>sorry</code>, and <code>#print axioms SD4.main</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The independent check from fresh copies is running.
+    <strong>Where things stand.</strong> <strong>The Lean proof is complete.</strong> The fresh build compiled with 0 errors and no <code>sorry</code>, and <code>#print axioms SD4.main</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The kernel replay, the export, the six kernels and the comparator are running.
     
-    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-20 23:44 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-20 23:46 UTC.</div>
   </div>
 </div>
 
@@ -78,13 +78,13 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="how">Ten modules (primes in short intervals; exceptional set; the Bessel function; the replacement measure; the kernel bound; the linear problem and theta relation; Euler products; the change of the input; the contraction; the real zero), 12,288 lines, by Claude Code agents. No <code>sorry</code>, <code>axiom</code>, <code>native_decide</code>, <code>implemented_by</code> or <code>extern</code>.</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Integrated build and <code>#print axioms</code> in the working copy</div>
 <div class="how"><code>lake build SelbergD4</code>: 0 errors, 0 <code>sorry</code> (2 min 19 s with dependencies built). <code>SD4.main</code> and the nine main module theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Fresh build from a clean copy</div>
-<div class="how">New copy of the sources (sha256 699a37fd&hellip;), fresh clone of Gu&ndash;Iskander&rsquo;s library at the pinned commit, Mathlib cache, everything else compiled from source with no network.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> on the fresh build</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Fresh build from a clean copy</div>
+<div class="how">New copy of the sources (sha256 699a37fd&hellip;), fresh clone of Gu&ndash;Iskander&rsquo;s library at the pinned commit, Mathlib from its cache, everything else compiled from source with no network. <strong>9,986 jobs, 0 errors, 0 <code>sorry</code></strong> (29 min, finished 2026-12-20 23:44:37 UTC).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code> on the fresh build</div>
+<div class="how">Our <a href="lean/check/OurAxioms.lean">OurAxioms.lean</a> on the fresh build: <strong><code>SD4.main</code> and the nine main module theorems each depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code> (<a href="logs/our_axioms.out">our_axioms.out</a>).</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
 <div class="how"></div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
-<div class="how"></div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
 <div class="how">nanoda, con-ron, con-leche, lean4lean, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid</code>.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator, paranoid mode</div>
 <div class="how"><code>lake comparator --paranoid</code> on a second fresh copy, against a challenge file generated from the frozen <code>Inputs.lean</code> and <code>Statement.lean</code> (<a href="lean/check/SD4Challenge.lean">SD4Challenge.lean</a>). A first attempt failed in 45 s because our challenge module was named <code>Challenge</code>, the name of a module in the <code>grh-compact</code> dependency, so the comparator built that file instead; renamed and rerun.</div></td></tr>
@@ -184,6 +184,7 @@ def ClassicalInputs : Prop := SelbergMeanSquare ∧ BrunTitchmarsh ∧ ShiuBound
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-20 23:45 UTC</time>Fresh build: 0 errors, no <code>sorry</code> (29 min). Axioms standard for all ten theorems checked. Export started.</li>
 <li><time>2026-12-20 23:31 UTC</time>Comparator rerun started with the challenge module renamed <code>SD4Challenge</code>.</li>
 <li><time>2026-12-20 23:13 UTC</time>Independent check started on two fresh copies.</li>
 <li><time>2026-12-20 22:50 UTC</time>All ten modules complete; integrated build clean; axioms standard.</li>

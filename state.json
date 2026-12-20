@@ -8,7 +8,7 @@
   "wait",
   "Running"
  ],
- "where": "<strong>The Lean proof is complete</strong>: in our working copy all 52 files compile with no <code>sorry</code>, and <code>#print axioms SD4.main</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The independent check from fresh copies is running.",
+ "where": "<strong>The Lean proof is complete.</strong> The fresh build compiled with 0 errors and no <code>sorry</code>, and <code>#print axioms SD4.main</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The kernel replay, the export, the six kernels and the comparator are running.",
  "pct": null,
  "note": "Last update {{now}}.",
  "checklist": [
@@ -28,22 +28,22 @@
    "how": "<code>lake build SelbergD4</code>: 0 errors, 0 <code>sorry</code> (2 min 19 s with dependencies built). <code>SD4.main</code> and the nine main module theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>."
   },
   {
-   "status": "run",
+   "status": "done",
    "what": "Fresh build from a clean copy",
-   "how": "New copy of the sources (sha256 699a37fd&hellip;), fresh clone of Gu&ndash;Iskander&rsquo;s library at the pinned commit, Mathlib cache, everything else compiled from source with no network."
+   "how": "New copy of the sources (sha256 699a37fd&hellip;), fresh clone of Gu&ndash;Iskander&rsquo;s library at the pinned commit, Mathlib from its cache, everything else compiled from source with no network. <strong>9,986 jobs, 0 errors, 0 <code>sorry</code></strong> (29 min, finished 2026-12-20 23:44:37 UTC)."
   },
   {
-   "status": "todo",
+   "status": "done",
    "what": "<code>#print axioms</code> on the fresh build",
-   "how": ""
+   "how": "Our <a href=\"lean/check/OurAxioms.lean\">OurAxioms.lean</a> on the fresh build: <strong><code>SD4.main</code> and the nine main module theorems each depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code> (<a href=\"logs/our_axioms.out\">our_axioms.out</a>)."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Kernel replay of every module (<code>leanchecker</code>)",
    "how": ""
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Five independent kernels and the paranoid kernel on the export",
    "how": "nanoda, con-ron, con-leche, lean4lean, <code>leanchecker --from-export</code>, <code>leanchecker-paranoid</code>."
   },
@@ -54,6 +54,10 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-20 23:45 UTC",
+   "text": "Fresh build: 0 errors, no <code>sorry</code> (29 min). Axioms standard for all ten theorems checked. Export started."
+  },
   {
    "t": "2026-12-20 23:31 UTC",
    "text": "Comparator rerun started with the challenge module renamed <code>SD4Challenge</code>."

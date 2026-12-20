@@ -2317,3 +2317,101 @@ warning: src/New/Filling/ThinClasses.lean:78:60: `Fintype.prod_mono'` has been d
 
 Hint: Replace the deprecated name:
   p̵r̵o̵d̵_̵m̵o̵n̵o̵'̵F̲i̲n̲t̲y̲p̲e̲.̲p̲r̲o̲d̲_̲m̲o̲n̲o̲
+✔ [9771/9984] Built Lib.Cyclotomic.OddSha.OddShaBound (50s)
+✔ [9772/9984] Built Lib.Cohomology.PointClass.PointClassProduct (20s)
+✔ [9773/9984] Built Lib.PadicHodge.Characters.UnramifiedPeriods (34s)
+✔ [9774/9984] Built Lib.PadicComparison.Primitive.PrimitiveComparison (47s)
+ℹ [9775/9984] Built Lib.Weil.Periods.BesselIntegral (37s)
+info: src/Lib/Weil/Periods/BesselIntegral.lean:86:17: Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 (@stringReversal _ _ _ _ _ _ #5 #4 #3 #2 #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HMul.hMul `[ℤ] `[ℤ] `[ℤ] `[instHMul] `[-1] (@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0)]
+  [apply] [grind .] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0]
+info: src/Lib/Weil/Periods/BesselIntegral.lean:86:17: Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #11 #10 #9 #8 #7 #6 #5 #4 #3 #2 #0 (@DFunLike.coe (Equiv (Sum _ (Fin _)) _) (Sum _ (Fin _)) _ _ (@indexEquiv _ _ _ _ _ #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1))]
+  [apply] [grind!
+    .] for pattern: [@DFunLike.coe (Equiv (Sum #11 (Fin #9)) #10) (Sum _ (Fin _)) _ _ (@indexEquiv _ #8 #7 #6 #5 #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1)]
+info: src/Lib/Weil/Periods/BesselIntegral.lean:86:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+✔ [9776/9984] Built Lib.Weil.DualPair.ThetaIntegralLaws (17s)
+✔ [9777/9984] Built Lib.Cohomology.PointClass.LinePointClass (95s)
+⚠ [9778/9984] Built Lib.PadicHodge.BlochKato.BlochKato (35s)
+warning: src/Lib/PadicHodge/BlochKato/BlochKato.lean:60:61: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+warning: src/Lib/PadicHodge/BlochKato/BlochKato.lean:59:23: macro 'Lean.Parser.Term.show' (expanded from 'Lean.Parser.Term.fun') produces deprecated syntax 'Mathlib.Tactic.Peel.peel': use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+⚠ [9779/9984] Built Lib.PadicHodge.Characters.LocalCharacters (17s)
+warning: src/Lib/PadicHodge/Characters/LocalCharacters.lean:77:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9780/9984] Built Lib.PadicHodge.WachKisin.FrameTheorem (40s)
+✔ [9781/9984] Built Lib.Weil.Lift.Edge (31s)
+✔ [9782/9984] Built New.Selmer.LinePointPowers (37s)
+✔ [9783/9984] Built Lib.Shimura.ComplexTheta.PeriodVanishing (39s)
+⚠ [9784/9984] Built New.Filling.FixedLines (56s)
+info: src/New/Filling/FixedLines.lean:69:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: src/New/Filling/FixedLines.lean:142:39: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  prod_le_prod'̵
+⚠ [9785/9984] Built Lib.Weil.MixedModel.EquivariantCoefficients (22s)
+warning: src/Lib/Weil/MixedModel/EquivariantCoefficients.lean:61:20: This simp argument is unused:
+  h.trans'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Lib/Weil/MixedModel/EquivariantCoefficients.lean:58:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9786/9984] Built Lib.ClassField.HeckeCharacter.LevelModulus (22s)
+✔ [9787/9984] Built Lib.Weil.Lift.Arrow (11s)
+✔ [9788/9984] Built Lib.PadicHodge.WachGamma.GaloisOnFrames (13s)
+⚠ [9789/9984] Built Lib.Weil.DualPair.TwoEdgesOnePair (29s)
+warning: src/Lib/Weil/DualPair/TwoEdgesOnePair.lean:68:47: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9790/9984] Built Lib.SiegelWeil.Formula.ZeroTermHeight (29s)
+✔ [9791/9984] Built Lib.Shimura.IntegralModel.ModelExistence (52s)
+✔ [9792/9984] Built New.Exchange.ExchangeDifference (37s)
+✔ [9793/9984] Built Lib.Shimura.Eigenspace.EigenQuotient (188s)
+✔ [9794/9984] Built Lib.ClassField.LocalDuality.CrystallineDuality (36s)
+✔ [9795/9984] Built Lib.Cohomology.PointClass.ProjectivePointClass (43s)
+✔ [9796/9984] Built New.Filling.BlockBound (60s)
+⚠ [9797/9984] Built New.DiscreteSeries.RestrictionLemma (82s)
+info: src/New/DiscreteSeries/RestrictionLemma.lean:146:48: Try this:
+  [apply] field_simp
+info: src/New/DiscreteSeries/RestrictionLemma.lean:178:4: Try this:
+  [apply] field_simp
+warning: src/New/DiscreteSeries/RestrictionLemma.lean:192:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9798/9984] Built Lib.Adelic.Hecke.ClassSumBounds (17s)
+✔ [9799/9984] Built Lib.Weil.Unramified.HeckeTransfer (26s)
+✔ [9800/9984] Built Lib.SiegelWeil.Tower.ConstantTerm (56s)
+✔ [9801/9984] Built Lib.LocalGL.TraceFormula.TraceComparison (88s)
+✔ [9802/9984] Built New.Lift.ExponentLattices (32s)
+✔ [9803/9984] Built New.Rows.StackedDeterminants (37s)
+⚠ [9804/9984] Built Lib.GaloisRep.Division.MultiplicityFreeSum (52s)
+warning: src/Lib/GaloisRep/Division/MultiplicityFreeSum.lean:84:2: `MvPolynomial.coeff_zero` has been deprecated: Use `AddMonoidAlgebra.coeff_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R], AddMonoidAlgebra.coeff 0 = 0
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R], AddMonoidAlgebra.coeff 0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_zero` to `AddMonoidAlgebra.coeff_zero x`).
+✔ [9805/9984] Built New.Selmer.TiltingLemma (46s)
+✔ [9806/9984] Built Lib.Weil.Lift.Staircase (40s)
+✔ [9807/9984] Built Lib.SiegelWeil.Tower.LineGaussSum (41s)
+✔ [9808/9984] Built New.Exchange.DeterminantVectors (45s)
