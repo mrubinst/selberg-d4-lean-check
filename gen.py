@@ -36,10 +36,21 @@ if pct == 'build':
 bar = (f'<div class="bar" aria-label="progress"><span style="width:{pct}%"></span></div>' if pct is not None else '')
 stages = html.escape(kv_block := remote.split('--- stages\n', 1)[1] if '--- stages\n' in remote else '')
 
+GTAG = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BBZLP8W7ZG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BBZLP8W7ZG');
+</script>"""
+
 out = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GTAG}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(S["title"])}</title>
 <meta name="description" content="{html.escape(S["description"])}">

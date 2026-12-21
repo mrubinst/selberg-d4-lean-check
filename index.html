@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BBZLP8W7ZG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BBZLP8W7ZG');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lean verification: a degree-4 Selberg-class function with zeros off the critical line</title>
 <meta name="description" content="A Lean 4 formalization, and its independent check, of the main theorem of a paper constructing an entire function of degree 4 in the Selberg class with zeros off the critical line.">
@@ -58,7 +67,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
-<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 03:36 UTC.</p>
+<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 13:56 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
 
 <div class="box status">
@@ -66,7 +75,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
   <div>
     <strong>Where things stand.</strong> <strong>Complete; every check passed.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; all six kernels accepted the exported proof (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted <code>SD4.main</code> against the challenge written from the frozen statement: &ldquo;Your solution is okay!&rdquo;</strong>
     
-    <div style="font-size:.9rem;color:var(--muted)">Finished 2026-12-21 03:19 UTC. Last update 2026-12-21 03:36 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Finished 2026-12-21 03:19 UTC. Last update 2026-12-21 13:56 UTC.</div>
   </div>
 </div>
 
