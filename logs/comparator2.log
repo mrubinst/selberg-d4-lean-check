@@ -3665,3 +3665,5 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 ℹ [9984/9984] Built SelbergD4.Main (13s)
 info: SelbergD4/Main.lean:66:0: 'SD4.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (9984 jobs).
+error: Const does not match between challenge and target 'SD4.MainStatement'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SD4.main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from SelbergD4.Main

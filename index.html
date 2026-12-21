@@ -58,7 +58,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
-<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 00:10 UTC.</p>
+<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 00:15 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
 
 <div class="box status">
@@ -66,7 +66,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
   <div>
     <strong>Where things stand.</strong> <strong>The Lean proof is complete.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; con-ron, nanoda and con-leche accepted the export. Three kernels and the comparator are still running.
     
-    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-21 00:10 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-21 00:15 UTC.</div>
   </div>
 </div>
 
@@ -216,6 +216,7 @@ def ClassicalInputs : Prop := SelbergMeanSquare ∧ BrunTitchmarsh ∧ ShiuBound
 2026-12-20T23:55:07Z cpu162 kernel conron ok 99s: con-ron: accepted 207018 declarations (--verified)
 2026-12-20T23:57:29Z cpu162 kernel nanoda ok 241s: 
 2026-12-20T23:58:27Z cpu162 kernel conleche ok 298s: con-leche: accepted 207018 declarations (--verified)
+2026-12-21T00:14:37Z cpu162 comparator rc=1 2605s: Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SD4.main, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, 
 </code></pre>
 
 <footer>
