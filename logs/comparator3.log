@@ -3256,3 +3256,5 @@ Running con-ron kernel on solution
 con-ron: accepted 207018 declarations (--verified)
 con-ron kernel accepts the solution
 Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
