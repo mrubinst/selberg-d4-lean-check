@@ -73,9 +73,6 @@ out = f'''<!doctype html>
 {log}
 </ul>
 
-<h2 id="raw">Stage log from the build machine</h2>
-<p>Written by our scripts as each stage starts and ends (times in UTC).</p>
-<pre><code>{stages}</code></pre>
 
 <footer>
 {S["footer"]}

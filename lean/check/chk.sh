@@ -23,9 +23,9 @@ for d in w cmp; do
   st "fresh copy $d: gi commit $h tree $t"
 done
 cp $C/w/proj/check/OurAxioms.lean $C/w/proj/
-cp $C/cmp/proj/check/SD4Challenge.lean $C/cmp/proj/check/comparator.json $C/cmp/proj/
+cp $C/cmp/proj/check/SD4Challenge.lean $C/cmp/proj/check/SD4ChallengeInputs.lean $C/cmp/proj/check/comparator.json $C/cmp/proj/
 # our challenge module is named SD4Challenge: the GRH package has its own module `Challenge`
-printf '\n[[lean_lib]]\nname = "SD4Challenge"\n' >> $C/cmp/proj/lakefile.toml
+printf '\n[[lean_lib]]\nname = "SD4Challenge"\nglobs = ["SD4Challenge", "SD4ChallengeInputs"]\n' >> $C/cmp/proj/lakefile.toml
 FP=()
 for d in w cmp; do
   ( t0=$(date +%s); cd $C/$d/proj && sb net $C/$d -- lake exe cache get > $C/logs/fetch.$d.log 2>&1; st "fetch $d rc=$? $(( $(date +%s)-t0 ))s: $(tail -1 $C/logs/fetch.$d.log | cut -c1-80)" ) &
