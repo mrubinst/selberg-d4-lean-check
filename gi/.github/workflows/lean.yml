@@ -1,0 +1,63 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space and add swap
+        # `lake comparator` exports and replays the proof together with everything it depends on,
+        # including the proof of the Riemann hypothesis in the GRH package.
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 16G /swapfile-lean
+          sudo chmod 600 /swapfile-lean
+          sudo mkswap /swapfile-lean
+          sudo swapon /swapfile-lean
+          free -h
+          df -h /
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache
+        run: lake exe mathlib/cache get
+      - name: Fetch the compiled GRH package
+        run: ./fetch-grh-cache.sh
+      - name: Build
+        run: lake build
+      - name: Check axioms of the main theorems
+        run: |
+          names="large_sums exists_primitive_factorization primitive_factors prescribed_loglog nonnegative_loglog small_abscissa not_diagonalConjecture not_primitiveDiagonalConjecture not_mixedConjecture"
+          { echo 'import SelbergOrthogonality'; for t in $names; do echo "#print axioms Selberg.$t"; done; } > /tmp/axioms.lean
+          lake env lean /tmp/axioms.lean | tee /tmp/axioms.raw
+          tr '\n' ' ' < /tmp/axioms.raw | tr -s ' ' > /tmp/axioms.out
+          if grep -q sorryAx /tmp/axioms.out; then echo "sorry found"; exit 1; fi
+          test "$(grep -o 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' /tmp/axioms.out | wc -l)" -eq "$(echo $names | wc -w)"
+      - name: Install bubblewrap for lake comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          # Ubuntu 24.04 restricts unprivileged user namespaces with AppArmor; the sandbox of
+          # `lake comparator` needs them.
+          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Compare the statements with SelbergChallenge.lean
+        run: |
+          ulimit -s unlimited
+          lake comparator --config comparator.json

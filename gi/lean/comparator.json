@@ -1,0 +1,21 @@
+{
+  "challenge_module": "SelbergChallenge",
+  "solution_module": "SelbergOrthogonality",
+  "theorem_names": [
+    "Selberg.large_sums",
+    "Selberg.exists_primitive_factorization",
+    "Selberg.primitive_factors",
+    "Selberg.prescribed_loglog",
+    "Selberg.nonnegative_loglog",
+    "Selberg.small_abscissa",
+    "Selberg.not_diagonalConjecture",
+    "Selberg.not_primitiveDiagonalConjecture",
+    "Selberg.not_mixedConjecture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
