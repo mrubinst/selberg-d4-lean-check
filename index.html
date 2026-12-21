@@ -58,15 +58,15 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
-<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 00:32 UTC.</p>
+<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 01:15 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
 
 <div class="box status">
   <span class="badge wait">Running</span>
   <div>
-    <strong>Where things stand.</strong> <strong>The Lean proof is complete.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; con-ron, nanoda and con-leche accepted the export. Three kernels and the comparator are still running.
+    <strong>Where things stand.</strong> <strong>The Lean proof is complete and every check so far has passed.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; <strong>all six kernels accepted the exported proof</strong> (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build). <code>lake comparator --paranoid</code> has matched the statement against the challenge and is running its kernels.
     
-    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-21 00:32 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Last update 2026-12-21 01:15 UTC.</div>
   </div>
 </div>
 
@@ -84,10 +84,10 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="how">Our <a href="lean/check/OurAxioms.lean">OurAxioms.lean</a> on the fresh build: <strong><code>SD4.main</code> and the nine main module theorems each depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code> (<a href="logs/our_axioms.out">our_axioms.out</a>).</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
 <div class="how">For each of our 53 modules, load its imports and re-add every declaration it defines through the Lean kernel. <strong>53 of 53 modules accepted, 0 rejected</strong> (finished 2026-12-20 23:51 UTC).</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
-<div class="how"><code>SD4.main</code> with everything it depends on was exported by <code>leanexport</code> (Lean v4.35.0): 96,125,082 lines, 4.9&nbsp;GB, sha256 <span class="mono">da383fd5841b728b&hellip;</span>. Each checker re-checks every declaration with its own implementation of the type theory, allowing only the three axioms.<table class="k"><tr><td>con-ron</td><td>passed (99 s): accepted 207,018 declarations</td></tr><tr><td>nanoda (Rust)</td><td>passed (241 s)</td></tr><tr><td>con-leche</td><td>passed (298 s): accepted 207,018 declarations</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>running</td></tr><tr><td>Lean kernel, paranoid build (<code>leanchecker-paranoid</code>)</td><td>running</td></tr><tr><td>lean4lean</td><td>running</td></tr></table>Logs: <a href="https://github.com/mrubinst/selberg-d4-lean-check/tree/main/kernels">kernels/</a>.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
+<div class="how"><code>SD4.main</code> with everything it depends on was exported by <code>leanexport</code> (Lean v4.35.0): 96,125,082 lines, 4.9&nbsp;GB, sha256 <span class="mono">da383fd5841b728b&hellip;</span>. Each checker re-checks every declaration with its own implementation of the type theory, allowing only the three axioms. <strong>All six accepted.</strong><table class="k"><tr><td>con-ron</td><td>passed (99 s): accepted 207,018 declarations</td></tr><tr><td>nanoda (Rust)</td><td>passed (241 s)</td></tr><tr><td>con-leche</td><td>passed (298 s): accepted 207,018 declarations</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>passed (3,970 s)</td></tr><tr><td>lean4lean</td><td>passed (4,089 s): checked 207,015 declarations</td></tr><tr><td>Lean kernel, paranoid build (<code>leanchecker-paranoid</code>)</td><td>passed (4,529 s)</td></tr></table>Logs: <a href="https://github.com/mrubinst/selberg-d4-lean-check/tree/main/kernels">kernels/</a>.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator, paranoid mode</div>
-<div class="how"><code>lake comparator --paranoid</code> on a second fresh copy, against a challenge written from the frozen <code>Inputs.lean</code> and <code>Statement.lean</code>, copied verbatim with only the import line changed (<a href="lean/check/SD4ChallengeInputs.lean">SD4ChallengeInputs.lean</a>, <a href="lean/check/SD4Challenge.lean">SD4Challenge.lean</a>; generated by <a href="lean/check/mkchallenge.py">mkchallenge.py</a>). It checks that <code>SD4.main</code> proves exactly the challenge&rsquo;s statement from the three axioms, and runs Lean&rsquo;s kernel and the five external kernels on the export.</div></td></tr>
+<div class="how"><code>lake comparator --paranoid</code> on a second fresh copy, against a challenge written from the frozen <code>Inputs.lean</code> and <code>Statement.lean</code>, copied verbatim with only the import line changed (<a href="lean/check/SD4ChallengeInputs.lean">SD4ChallengeInputs.lean</a>, <a href="lean/check/SD4Challenge.lean">SD4Challenge.lean</a>; generated by <a href="lean/check/mkchallenge.py">mkchallenge.py</a>). It checks that <code>SD4.main</code> proves exactly the challenge&rsquo;s statement from the three axioms, and runs Lean&rsquo;s kernel and the five external kernels on the export. <strong>The statement comparison passed</strong>; the comparator is now running its kernels on the export.</div></td></tr>
 </table>
 
 <h2 id="paper">The paper</h2>
@@ -184,6 +184,7 @@ def ClassicalInputs : Prop := SelbergMeanSquare ∧ BrunTitchmarsh ∧ ShiuBound
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-21 01:15 UTC</time>Lean kernel (3,970 s), lean4lean (4,089 s, 207,015 declarations) and the paranoid kernel (4,529 s) passed: all six kernels accepted. Comparator: statement matched; kernels running.</li>
 <li><time>2026-12-21 00:00 UTC</time>Replay 53 of 53. Export 4.9 GB (207,018 declarations). con-ron, nanoda, con-leche passed.</li>
 <li><time>2026-12-20 23:45 UTC</time>Fresh build: 0 errors, no <code>sorry</code> (29 min). Axioms standard for all ten theorems checked. Export started.</li>
 <li><time>2026-12-20 23:13 UTC</time>Independent check started on two fresh copies.</li>
