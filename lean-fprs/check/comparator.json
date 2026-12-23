@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SFChallenge",
+  "solution_module": "SelbergFPRS.Main",
+  "theorem_names": ["SF.main"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

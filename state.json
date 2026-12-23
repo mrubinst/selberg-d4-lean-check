@@ -1,16 +1,16 @@
 {
- "title": "Lean verification: a degree-4 Selberg-class function with zeros off the critical line",
- "description": "A Lean 4 formalization, and its independent check, of the main theorem of a paper constructing an entire function of degree 4 in the Selberg class with zeros off the critical line.",
- "h1": "A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line",
- "sub": "We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href=\"#paper\">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated {{now}}.",
+ "title": "Lean verification: degree-4 functions in the Selberg class, and in the class of Farmer, Pitale, Ryan and Schmidt, with zeros off the critical line",
+ "description": "Lean 4 formalizations, and their independent checks, of two theorems of a paper constructing entire functions of degree 4 with zeros off the critical line: one in the Selberg class, and one that also satisfies the axioms of Farmer, Pitale, Ryan and Schmidt.",
+ "h1": "A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line, and of a variant satisfying the axioms of Farmer, Pitale, Ryan and Schmidt",
+ "sub": "We formalized in Lean 4 the existence statements of Theorem 1.2 of the paper <a href=\"#paper\">below</a> and of its variant Theorem 1.5 (<a href=\"#fprs\">a function satisfying the axioms of Farmer, Pitale, Ryan and Schmidt</a>), from the three published estimates they use, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check both formalizations with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated {{now}}.",
  "links": "<a href=\"https://www.math.uwaterloo.ca/~mrubinst/\">Michael Rubinstein</a> &middot; <a href=\"https://github.com/mrubinst/selberg-d4-lean-check\">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href=\"https://mrubinst.github.io/sernau-erh-lean-check/\">sernau-erh-lean-check</a>, <a href=\"https://mrubinst.github.io/openai-erh-lean-check/\">openai-erh-lean-check</a>",
  "badge": [
   "ok",
   "Complete: all checks passed"
  ],
- "where": "<strong>Complete; every check passed.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; all six kernels accepted the exported proof (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted <code>SD4.main</code> against the challenge written from the frozen statement: &ldquo;Your solution is okay!&rdquo;</strong>",
+ "where": "<strong>Complete; every check passed, for both theorems.</strong> <b>Theorem 1.2</b> (<code>SD4.main</code>): Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; all six kernels accepted the exported proof (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted <code>SD4.main</code> against the challenge written from the frozen statement: &ldquo;Your solution is okay!&rdquo;</strong> <b>Theorem 1.5</b> (<a href=\"#fprs\"><code>SF.main</code></a>, the function satisfying the axioms of Farmer, Pitale, Ryan and Schmidt): fresh build 0 errors, no <code>sorry</code>; axioms standard for <code>SF.main</code> and 14 module theorems; replay 58 of 58 modules; all six kernels accepted the export; <strong><code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo;</strong>",
  "pct": null,
- "note": "Finished 2026-12-21 03:19 UTC. Last update {{now}}.",
+ "note": "Theorem 1.2 finished 2026-12-21 03:19 UTC; Theorem 1.5 finished 2026-12-23 05:19 UTC. Last update {{now}}.",
  "checklist": [
   {
    "status": "done",
@@ -54,6 +54,18 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-23 05:20 UTC",
+   "text": "Theorem 1.5 (<code>SF.main</code>): <code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo; (3 h 42 min). Every check passed. Added to this page; paper revised to describe both formalizations."
+  },
+  {
+   "t": "2026-12-23 03:13 UTC",
+   "text": "Theorem 1.5: fresh build 0 errors, no <code>sorry</code>; axioms standard (15 of 15); replay 58 of 58; export 4.9 GB (207,119 declarations); all six kernels accepted."
+  },
+  {
+   "t": "2026-12-23 01:35 UTC",
+   "text": "Theorem 1.5: independent check started on two fresh copies."
+  },
   {
    "t": "2026-12-21 03:20 UTC",
    "text": "<code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo; (3 h 4 min). Every check passed."

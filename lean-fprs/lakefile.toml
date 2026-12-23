@@ -1,0 +1,31 @@
+name = "SelbergFPRS"
+defaultTargets = ["SelbergFPRS"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "SelbergOrthogonality"
+path = "../gi/lean"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[require]]
+name = "RHPrimeError"
+git = "https://github.com/AIOvernight/rh-prime-error"
+rev = "c55887da891944dc9f9cc42de53b2216744e746b"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "SelbergFPRS"
+globs = ["SelbergFPRS", "SelbergFPRS.+"]

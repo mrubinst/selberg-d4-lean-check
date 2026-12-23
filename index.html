@@ -12,8 +12,8 @@
   gtag('config', 'G-BBZLP8W7ZG');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lean verification: a degree-4 Selberg-class function with zeros off the critical line</title>
-<meta name="description" content="A Lean 4 formalization, and its independent check, of the main theorem of a paper constructing an entire function of degree 4 in the Selberg class with zeros off the critical line.">
+<title>Lean verification: degree-4 functions in the Selberg class, and in the class of Farmer, Pitale, Ryan and Schmidt, with zeros off the critical line</title>
+<meta name="description" content="Lean 4 formalizations, and their independent checks, of two theorems of a paper constructing entire functions of degree 4 with zeros off the critical line: one in the Selberg class, and one that also satisfies the axioms of Farmer, Pitale, Ryan and Schmidt.">
 <style>
 :root{
   --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e0d8; --card:#ffffff;
@@ -66,16 +66,16 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <body>
 <main>
 
-<h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line</h1>
-<p class="sub">We formalized in Lean 4 the existence statement of Theorem 1.2 of the paper <a href="#paper">below</a>, from the three published estimates it uses, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check the formalization with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-21 13:56 UTC.</p>
+<h1>A Lean verification of a degree-4 function in the Selberg class with zeros off the critical line, and of a variant satisfying the axioms of Farmer, Pitale, Ryan and Schmidt</h1>
+<p class="sub">We formalized in Lean 4 the existence statements of Theorem 1.2 of the paper <a href="#paper">below</a> and of its variant Theorem 1.5 (<a href="#fprs">a function satisfying the axioms of Farmer, Pitale, Ryan and Schmidt</a>), from the three published estimates they use, with the Riemann hypothesis for &zeta; supplied by an existing Lean proof, and we check both formalizations with Lean&rsquo;s kernel, five independent kernels and <code>lake comparator --paranoid</code>. This page reports only our own runs. Last updated 2026-12-23 05:21 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/selberg-d4-lean-check">GitHub repository</a> (Lean sources, scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/sernau-erh-lean-check/">sernau-erh-lean-check</a>, <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a></p>
 
 <div class="box status">
   <span class="badge ok">Complete: all checks passed</span>
   <div>
-    <strong>Where things stand.</strong> <strong>Complete; every check passed.</strong> Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; all six kernels accepted the exported proof (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted <code>SD4.main</code> against the challenge written from the frozen statement: &ldquo;Your solution is okay!&rdquo;</strong>
+    <strong>Where things stand.</strong> <strong>Complete; every check passed, for both theorems.</strong> <b>Theorem 1.2</b> (<code>SD4.main</code>): Fresh build: 0 errors, no <code>sorry</code>; <code>#print axioms SD4.main</code>: only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; kernel replay 53 of 53 modules; all six kernels accepted the exported proof (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted <code>SD4.main</code> against the challenge written from the frozen statement: &ldquo;Your solution is okay!&rdquo;</strong> <b>Theorem 1.5</b> (<a href="#fprs"><code>SF.main</code></a>, the function satisfying the axioms of Farmer, Pitale, Ryan and Schmidt): fresh build 0 errors, no <code>sorry</code>; axioms standard for <code>SF.main</code> and 14 module theorems; replay 58 of 58 modules; all six kernels accepted the export; <strong><code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo;</strong>
     
-    <div style="font-size:.9rem;color:var(--muted)">Finished 2026-12-21 03:19 UTC. Last update 2026-12-21 13:56 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Theorem 1.2 finished 2026-12-21 03:19 UTC; Theorem 1.5 finished 2026-12-23 05:19 UTC. Last update 2026-12-23 05:21 UTC.</div>
   </div>
 </div>
 
@@ -100,7 +100,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 </table>
 
 <h2 id="paper">The paper</h2>
-<p><em>A function of degree 4 in the Selberg class with zeros off the critical line</em>, by Claude (Opus&nbsp;5.5), Codex (Astra&nbsp;6.3) and Gemini (Neon), under the direction of Michael O. Rubinstein (20 December 2026; <a href="paper/selberg-d4.pdf">PDF</a>). Assuming the Riemann hypothesis for &zeta;, it constructs an entire function <i>F</i> of degree 4 in the Selberg class with real coefficients, Euler factors <i>P<sub>c<sub>p</sub></sub></i>(<i>p</i><sup>&minus;<i>s</i></sup>)<sup>&minus;1</sup> with <i>P<sub>c</sub></i>(<i>X</i>) = 1 &minus; <i>cX</i> + <i>cX</i><sup>3</sup> &minus; <i>X</i><sup>4</sup>, and zeros whose real parts tend to 11/20. If the Riemann hypothesis for &zeta; fails, &zeta;<sup>4</sup> is such a function, so a member of degree 4 with a zero in &frac12; &lt; Re <i>s</i> &lt; 1 exists unconditionally.</p>
+<p><em>A function of degree 4 in the Selberg class with zeros off the critical line</em>, by Claude (Opus&nbsp;5.5), Codex (Astra&nbsp;6.3) and Gemini (Neon), under the direction of Michael O. Rubinstein (20 December 2026, revised 22 December 2026; <a href="paper/selberg-d4.pdf">PDF</a>). Assuming the Riemann hypothesis for &zeta;, it constructs an entire function <i>F</i> of degree 4 in the Selberg class with real coefficients, Euler factors <i>P<sub>c<sub>p</sub></sub></i>(<i>p</i><sup>&minus;<i>s</i></sup>)<sup>&minus;1</sup> with <i>P<sub>c</sub></i>(<i>X</i>) = 1 &minus; <i>cX</i> + <i>cX</i><sup>3</sup> &minus; <i>X</i><sup>4</sup>, and zeros whose real parts tend to 11/20. If the Riemann hypothesis for &zeta; fails, &zeta;<sup>4</sup> is such a function, so a member of degree 4 with a zero in &frac12; &lt; Re <i>s</i> &lt; 1 exists unconditionally. Section 13 (Theorem 1.5, Corollary 1.6) gives a variant that also satisfies the axioms of Farmer, Pitale, Ryan and Schmidt; its formalization is described <a href="#fprs">below</a>.</p>
 
 <h2 id="axioms">The Selberg class axioms, and what the example satisfies</h2>
 <table class="k">
@@ -190,9 +190,159 @@ def ClassicalInputs : Prop := SelbergMeanSquare ∧ BrunTitchmarsh ∧ ShiuBound
 <h2>What a successful check will and won&rsquo;t mean</h2>
 <p>It will mean that <code>SD4.main</code> proves the proposition displayed above from the three standard axioms of Lean (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), as confirmed by Lean&rsquo;s kernel, five independent kernels, and the comparator against a challenge file written from the frozen statement. It won&rsquo;t mean that the three hypotheses are correctly transcribed from the literature (a human judgment; see above), that the Lean statement captures all of Theorem 1.2 (it does not; see the scope), or that the parts of the paper outside the Lean statement are correct. The proof in Lean departs from the paper&rsquo;s in several places (listed in <a href="https://github.com/mrubinst/selberg-d4-lean-check/blob/main/lean/README.md">lean/README.md</a>); some of the simplifications have been taken back into the paper.</p>
 
+<!-- FPRS -->
+<h2 id="fprs">The second function: the axioms of Farmer, Pitale, Ryan and Schmidt</h2>
+<p>Section 13 of the paper (Theorem 1.5 and Corollary 1.6) modifies the construction so that the function also satisfies the five axioms of a <em>tempered balanced analytic L-function</em> of D. W. Farmer, A. Pitale, N. C. Ryan and R. Schmidt (<em>Analytic L-functions: definitions, theorems, and connections</em>, Bull. AMS 56 (2019), &sect;2). Assuming the Riemann hypothesis for &zeta;, for every large <i>k</i>, with <i>Y</i> = 2<sup><i>k</i></sup>, there are real <i>c<sub>p</sub></i> with <i>c</i><sub>2</sub> = 0 such that</p>
+<p style="text-align:center"><i>F</i><sub>&chi;</sub>(<i>s</i>) = &prod;<sub><i>p</i></sub> <i>Q</i><sub><i>c<sub>p</sub></i>,&chi;<sub>&minus;4</sub>(<i>p</i>)</sub>(<i>p</i><sup>&minus;<i>s</i></sup>)<sup>&minus;1</sup>, &nbsp; <i>Q</i><sub><i>c</i>,&eta;</sub>(<i>X</i>) = 1 &minus; <i>cX</i> &minus; &eta;<i>cX</i><sup>3</sup> + &eta;<i>X</i><sup>4</sup>,</p>
+<p>is entire, lies in the Selberg class with degree 4, satisfies the FPRS axioms with signature (2, 1), spectral parameters &mu; = (0, 1), &nu; = &frac12;, conductor <i>N</i> = 256<i>Y</i><sup>4</sup>, sign 1 and central character &chi;<sub>&minus;4</sub>, and has zeros with real parts tending to 11/20. Hence some tempered balanced analytic L-function has a zero in &frac12; &lt; &sigma; &lt; 1.</p>
+
+<h3>What exactly is proved in Lean</h3>
+<p>The main theorem <code>SF.main : SF.MainStatement</code>, verbatim from <a href="lean-fprs/SelbergFPRS/Statement.lean"><code>SelbergFPRS/Statement.lean</code></a>:</p>
+<pre><code>/-- `Q_{t,η}(X) = 1 - tX - ηtX^3 + ηX^4` (13.1). -/
+noncomputable def Qpoly (t η : ℂ) : Polynomial ℂ :=
+  1 - Polynomial.C t * Polynomial.X - Polynomial.C (η * t) * Polynomial.X ^ 3
+    + Polynomial.C η * Polynomial.X ^ 4
+
+def MainStatement : Prop :=
+  ClassicalInputs →
+  ∃ (a : Selberg.Coeff) (A : Selberg.Archimedean) (g : ℂ → ℂ) (c : ℕ → ℝ) (k : ℕ)
+    (χ : DirichletCharacter ℂ (2 ^ (4 * k + 8))),
+    Selberg.SelbergClass a ∧ A.degree = 4 ∧ Selberg.Continuation a A 0 g ∧
+    (∀ n, (a n).im = 0) ∧ c 2 = 0 ∧
+    (∀ p : ℕ, p.Prime → |c p| ≤ 1 / 4 ∧ ∀ x : ℂ, ‖x‖ &lt; 1 →
+      HasSum (fun j : ℕ =&gt; a (p ^ j) * x ^ j)
+        ((Qpoly (c p) (ZMod.χ₄ (p : ZMod 4) : ℂ)).eval x)⁻¹) ∧
+    a ≠ 1 ∧
+    (∀ n : ℕ, χ (n : ZMod (2 ^ (4 * k + 8))) = (ZMod.χ₄ (n : ZMod 4) : ℂ)) ∧
+    FPRS.SatisfiesWith a g
+      { N := 2 ^ (4 * k + 8), hN := Nat.pos_of_ne_zero (pow_ne_zero _ two_ne_zero),
+        d₁ := 2, d₂ := 1, μ := ![0, 1], ν := ![1 / 2], ε := 1, χ := χ,
+        F := fun p =&gt; Qpoly (c p) (ZMod.χ₄ (p : ZMod 4) : ℂ) } ∅ ∧
+    ∃ σ : ℝ, 21 / 40 &lt; σ ∧ σ &lt; 23 / 40 ∧ g σ = 0</code></pre>
+<p>The hypotheses <code>ClassicalInputs</code> are the three estimates displayed <a href="#inputs">above</a>, unchanged (<a href="lean-fprs/SelbergFPRS/Inputs.lean"><code>SelbergFPRS/Inputs.lean</code></a>), and RH for &zeta; is again supplied by <code>grh-compact</code>. The five axioms are transcribed in <a href="lean-fprs/SelbergFPRS/FPRSAxioms.lean"><code>SelbergFPRS/FPRSAxioms.lean</code></a>, which imports only Mathlib; each definition quotes the axiom it formalizes. With no poles (<code>S = &empty;</code>) they say that <i>g</i> agrees with the absolutely convergent Dirichlet series for &sigma; &gt; 1 and is entire; that &Lambda;(<i>s</i>) = <i>N</i><sup><i>s</i>/2</sup>&Gamma;<sub>&#x211D;</sub>(<i>s</i>)&Gamma;<sub>&#x211D;</sub>(<i>s</i>+1)&Gamma;<sub>&#x2102;</sub>(<i>s</i>+&frac12;)<i>g</i>(<i>s</i>) extends to an entire function, bounded in vertical strips, with &Lambda;(<i>s</i>) = conj &Lambda;(1 &minus; conj <i>s</i>); that <i>g</i> is the Euler product of the polynomials <i>Q</i><sub><i>c<sub>p</sub></i>,&chi;<sub>&minus;4</sub>(<i>p</i>)</sub>, of degree 4 for <i>p</i> &#8740; <i>N</i> and less for <i>p</i> | <i>N</i>; the Selberg and Ramanujan bounds; and the conditions on the central character. Before the proofs were written, Gemini (Neon) audited the transcription against the paper of Farmer, Pitale, Ryan and Schmidt and the statement against Theorem 1.5.</p>
+<details><summary>The transcribed axioms, verbatim (<code>SelbergFPRS/FPRSAxioms.lean</code>)</summary>
+<pre><code>namespace FPRS
+
+/-- `Γ_ℝ(s) = π^{-s/2} Γ(s/2)`. -/
+def GammaR (s : ℂ) : ℂ := (Real.pi : ℂ) ^ (-s / 2) * Complex.Gamma (s / 2)
+
+/-- `Γ_ℂ(s) = 2 (2π)^{-s} Γ(s)`. -/
+def GammaC (s : ℂ) : ℂ := 2 * (2 * (Real.pi : ℂ)) ^ (-s) * Complex.Gamma s
+
+/-- The data of Axioms 2–5: the conductor `N`, the signature `(d₁, d₂)`, the spectral parameters
+`μ_j`, `ν_k`, the sign `ε`, the central character `χ` modulo `N`, and the local polynomials `F_p`. -/
+structure Data where
+  N : ℕ
+  hN : 0 &lt; N
+  d₁ : ℕ
+  d₂ : ℕ
+  μ : Fin d₁ → ℂ
+  ν : Fin d₂ → ℂ
+  ε : ℂ
+  χ : DirichletCharacter ℂ N
+  F : ℕ → Polynomial ℂ
+
+/-- The degree `d = d₁ + 2 d₂`. -/
+def Data.d (D : Data) : ℕ := D.d₁ + 2 * D.d₂
+
+/-- `N^{s/2} ∏ Γ_ℝ(s + μ_j) ∏ Γ_ℂ(s + ν_k)`, the factor in (Ax2.1). -/
+def Data.gammaFactor (D : Data) (s : ℂ) : ℂ :=
+  (D.N : ℂ) ^ (s / 2) * (∏ j, GammaR (s + D.μ j)) * ∏ k, GammaC (s + D.ν k)
+
+/-- All gamma factors of (Ax2.1) are regular at `s`: `s + μ_j ∉ -2ℕ` and `s + ν_k ∉ -ℕ`. -/
+def Data.Regular (D : Data) (s : ℂ) : Prop :=
+  (∀ j, ∀ n : ℕ, s + D.μ j ≠ -(2 * n : ℂ)) ∧ (∀ k, ∀ n : ℕ, s + D.ν k ≠ -(n : ℂ))
+
+/-- The reflected set `1 - conj S`. -/
+def refl (S : Finset ℂ) : Set ℂ := (fun ρ =&gt; 1 - conj ρ) '' (S : Set ℂ)
+
+/-- **Axiom 1 (Analytic properties).** `L(s) = ∑ a_n n^{-s}`.
+(a) *Convergence:* `L(s)` converges absolutely for `σ &gt; 1`.
+(b) *Analytic continuation:* `L(s)` continues to a meromorphic function having only finitely many
+poles, with all poles lying on the `σ = 1` line. -/
+def Axiom1 (a : ArithmeticFunction ℂ) (L : ℂ → ℂ) (S : Finset ℂ) : Prop :=
+  (∀ s : ℂ, 1 &lt; s.re → LSeriesSummable a s ∧ L s = LSeries a s) ∧
+  (∀ ρ ∈ S, ρ.re = 1) ∧ DifferentiableOn ℂ L (↑S)ᶜ ∧ (∀ ρ ∈ S, MeromorphicAt L ρ)
+
+/-- **Axiom 2 (Functional equation).** `N &gt; 0`, `d = d₁ + 2 d₂`, and the completed `L`-function
+`Λ(s) = N^{s/2} ∏ Γ_ℝ(s + μ_j) ∏ Γ_ℂ(s + ν_k) L(s)` (Ax2.1) has the properties
+(a) *bounded in vertical strips* (away from the poles), and
+(b) *functional equation:* there is `ε ∈ ℂ` with `Λ(s) = ε conj(Λ(1 - conj s))` (Ax2.2). -/
+def Axiom2 (D : Data) (L : ℂ → ℂ) (S : Finset ℂ) (Λ : ℂ → ℂ) : Prop :=
+  (∀ s : ℂ, D.Regular s → s ∉ S → Λ s = D.gammaFactor s * L s) ∧
+  DifferentiableOn ℂ Λ ((↑S)ᶜ ∩ (refl S)ᶜ) ∧
+  (∀ σ₁ σ₂ δ : ℝ, 0 &lt; δ → ∃ C : ℝ, ∀ s : ℂ, σ₁ ≤ s.re → s.re ≤ σ₂ →
+      (∀ ρ ∈ (↑S ∪ refl S : Set ℂ), δ ≤ ‖s - ρ‖) → ‖Λ s‖ ≤ C) ∧
+  (∀ s : ℂ, s ∉ (↑S ∪ refl S : Set ℂ) → Λ s = D.ε * conj (Λ (1 - conj s)))
+
+/-- **Axiom 3 (Euler product).** `L(s) = ∏_p F_p(p^{-s})^{-1}` (Ax3.1), absolutely convergent for
+`σ &gt; 1`. (a) *Polynomial:* `F_p` is a polynomial with `F_p(0) = 1`.
+(b) *Degree:* if `p ∤ N` then `deg F_p = d`, and if `p ∣ N` then `deg F_p &lt; d`. -/
+def Axiom3 (D : Data) (L : ℂ → ℂ) : Prop :=
+  (∀ s : ℂ, 1 &lt; s.re →
+    HasProd (fun p : Nat.Primes =&gt; ((D.F p).eval ((p : ℂ) ^ (-s)))⁻¹) (L s) ∧
+    Summable (fun p : Nat.Primes =&gt; ‖((D.F p).eval ((p : ℂ) ^ (-s)))⁻¹ - 1‖)) ∧
+  (∀ p : ℕ, p.Prime → (D.F p).coeff 0 = 1) ∧
+  (∀ p : ℕ, p.Prime → (¬ p ∣ D.N → (D.F p).natDegree = D.d) ∧ (p ∣ D.N → (D.F p).natDegree &lt; D.d))
+
+/-- **Axiom 4 (Temperedness).** (a) *Selberg bound:* `Re μ_j ∈ {0, 1}` and
+`Re ν_k ∈ {1/2, 1, 3/2, 2, …}`. (b) *Ramanujan bound:* `F_p(z) = (1 - α_{1,p} z) ⋯ (1 - α_{d_p,p} z)`
+with `α_{j,p} ≠ 0`; if `p ∤ N` then `|α_{j,p}| = 1`; if `p ∣ N` then `|α_{j,p}| = p^{-m_j/2}` with
+`m_j ∈ {0, 1, 2, …}` and `∑ m_j ≤ d - d_p`. -/
+def Axiom4 (D : Data) : Prop :=
+  (∀ j, (D.μ j).re = 0 ∨ (D.μ j).re = 1) ∧
+  (∀ k, ∃ m : ℕ, 1 ≤ m ∧ (D.ν k).re = (m : ℝ) / 2) ∧
+  (∀ p : ℕ, p.Prime → ∃ α : Multiset ℂ,
+    D.F p = (α.map fun z =&gt; 1 - Polynomial.C z * Polynomial.X).prod ∧ (∀ z ∈ α, z ≠ 0) ∧
+    (¬ p ∣ D.N → ∀ z ∈ α, ‖z‖ = 1) ∧
+    (p ∣ D.N → ∃ m : Multiset ℕ, α.map (fun z =&gt; ‖z‖) = m.map (fun k =&gt; (p : ℝ) ^ (-(k : ℝ) / 2)) ∧
+      m.sum + (D.F p).natDegree ≤ D.d))
+
+/-- **Axiom 5 (Central character).** There is a Dirichlet character `χ` mod `N`.
+(a) *Highest degree term:* for every prime `p`, `F_p(z) = 1 - a_p z + ⋯ + (-1)^d χ(p) z^d` (Ax5.1).
+(b) *Balanced:* `Im(∑ μ_j + ∑ (2ν_k + 1)) = 0`.
+(c) *Parity:* `χ(-1) = (-1)^{∑ μ_j + ∑ (2ν_k + 1)}` (Ax5.2). -/
+def Axiom5 (D : Data) (a : ArithmeticFunction ℂ) : Prop :=
+  (∀ p : ℕ, p.Prime → (D.F p).coeff 1 = -a p ∧ (D.F p).natDegree ≤ D.d ∧
+      (D.F p).coeff D.d = (-1) ^ D.d * D.χ (p : ZMod D.N)) ∧
+  ((∑ j, D.μ j) + ∑ k, (2 * D.ν k + 1)).im = 0 ∧
+  ∃ m : ℤ, (∑ j, D.μ j) + (∑ k, (2 * D.ν k + 1)) = m ∧ D.χ (-1) = (-1) ^ m
+
+/-- Axioms 1–5 with a given finite set `S` of poles of `L`. -/
+def SatisfiesWith (a : ArithmeticFunction ℂ) (L : ℂ → ℂ) (D : Data) (S : Finset ℂ) : Prop :=
+  ∃ Λ : ℂ → ℂ, Axiom1 a L S ∧ Axiom2 D L S Λ ∧ Axiom3 D L ∧ Axiom4 D ∧ Axiom5 D a
+
+/-- `L` (with coefficients `a`) is a tempered balanced analytic `L`-function with data `D`:
+there are a finite set `S` of poles and a completed function `Λ` satisfying Axioms 1–5. -/
+def Satisfies (a : ArithmeticFunction ℂ) (L : ℂ → ℂ) (D : Data) : Prop :=
+  ∃ S : Finset ℂ, SatisfiesWith a L D S
+
+end FPRS
+</code></pre></details>
+
+<h3>Not formalized</h3>
+<p>One large <i>k</i> (not every large <i>k</i>); only the real zero, located in (21/40, 23/40); not its simplicity, the nonreal zeros or the shrinking bounds; not Theorem 1.5(iv) (&sum; <i>c<sub>p</sub></i><sup>2</sup>/<i>p</i> &lt; &infin; and non-automorphy). Corollary 1.6 is the formal statement, read through the transcription of the axioms.</p>
+
+<h3>The check of <code>SF.main</code></h3>
+<p>The same pipeline as for <code>SD4.main</code>, on two new fresh copies (sources sha256 <span class="mono">49fe6dcbcfaf6e6a&hellip;</span>, 13,252 lines in 57 files under <code>SelbergFPRS/</code>; sources in <a href="https://github.com/mrubinst/selberg-d4-lean-check/tree/main/lean-fprs">lean-fprs/</a>; to rebuild: <code>cd lean-fprs &amp;&amp; lake exe cache get &amp;&amp; lake build SelbergFPRS</code>), with the same pinned dependencies (listed <a href="#build">above</a>). Stage log: <a href="fprs/STAGES">fprs/STAGES</a>.</p>
+<table class="k">
+<tr><td><b>Check</b></td><td><b>Result</b></td></tr>
+<tr><td>Fresh build</td><td>9,991 jobs, 0 errors, no <code>sorry</code> (24 min)</td></tr>
+<tr><td><code>#print axioms</code> (<a href="lean-fprs/check/OurAxioms.lean">OurAxioms.lean</a>)</td><td><code>SF.main</code> and 14 module theorems: each exactly <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> (<a href="fprs/logs/our_axioms.out">log</a>)</td></tr>
+<tr><td>Kernel replay (<code>leanchecker</code>)</td><td>58 of 58 modules accepted</td></tr>
+<tr><td>Export (<code>leanexport</code>)</td><td>96,168,917 lines, 4.9&nbsp;GB, 207,119 declarations, sha256 <span class="mono">ca458facacc2495f&hellip;</span></td></tr>
+<tr><td>Six kernels on the export</td><td>con-ron and con-leche: 207,119 declarations accepted; nanoda: ok; lean4lean: 207,116 declarations checked; the Lean kernel and its paranoid build: ok (<a href="fprs/kernels/">logs</a>)</td></tr>
+<tr><td><code>lake comparator --paranoid</code></td><td><strong>&ldquo;Your solution is okay!&rdquo;</strong> The statement matched the challenge, and Lean&rsquo;s kernel, its paranoid build, lean4lean, nanoda, con-leche and con-ron all accepted the solution (3 h 42 min, finished 2026-12-23 05:19 UTC; log <a href="fprs/logs/comparator.log">comparator.log</a>)</td></tr>
+</table>
+<p>The challenge for the comparator (<a href="lean-fprs/check/SFChallenge.lean">SFChallenge.lean</a>, with <a href="lean-fprs/check/SFChallengeInputs.lean">SFChallengeInputs.lean</a> and <a href="lean-fprs/check/SFChallengeFPRS.lean">SFChallengeFPRS.lean</a>) is generated by <a href="lean-fprs/check/mkchallenge.py">mkchallenge.py</a> from the frozen <code>Inputs.lean</code>, <code>FPRSAxioms.lean</code> and <code>Statement.lean</code>, copied verbatim with only the import lines and module names changed; it ran as for <code>SD4.main</code>, with <code>--inadvisably-no-sandbox</code> inside a Landlock sandbox with no network. The Lean proof follows the paper; the departures are listed in <a href="https://github.com/mrubinst/selberg-d4-lean-check/blob/main/lean-fprs/README.md">lean-fprs/README.md</a>. One of them, the proof that the roots of <i>Q</i><sub><i>c</i>,&eta;</sub> lie on the unit circle, was shorter in Lean, and the paper&rsquo;s proof of Lemma 13.1 now uses it.</p>
+
+
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-23 05:20 UTC</time>Theorem 1.5 (<code>SF.main</code>): <code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo; (3 h 42 min). Every check passed. Added to this page; paper revised to describe both formalizations.</li>
+<li><time>2026-12-23 03:13 UTC</time>Theorem 1.5: fresh build 0 errors, no <code>sorry</code>; axioms standard (15 of 15); replay 58 of 58; export 4.9 GB (207,119 declarations); all six kernels accepted.</li>
+<li><time>2026-12-23 01:35 UTC</time>Theorem 1.5: independent check started on two fresh copies.</li>
 <li><time>2026-12-21 03:20 UTC</time><code>lake comparator --paranoid</code>: &ldquo;Your solution is okay!&rdquo; (3 h 4 min). Every check passed.</li>
 <li><time>2026-12-21 01:15 UTC</time>Lean kernel (3,970 s), lean4lean (4,089 s, 207,015 declarations) and the paranoid kernel (4,529 s) passed: all six kernels accepted. Comparator: statement matched; kernels running.</li>
 <li><time>2026-12-21 00:00 UTC</time>Replay 53 of 53. Export 4.9 GB (207,018 declarations). con-ron, nanoda, con-leche passed.</li>

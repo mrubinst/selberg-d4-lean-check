@@ -1,0 +1,26 @@
+2026-12-23T01:35:24Z cpu162 begin; sources sha256 49fe6dcbcfaf6e6a
+2026-12-23T01:35:24Z cpu162 fresh copy w: gi commit 21907d939437288abdd4844a940c44a18998a55a tree ef45250e9d5fc9cf9d14fd106f1c6ceb91ce52d1
+2026-12-23T01:35:24Z cpu162 fresh copy cmp: gi commit 21907d939437288abdd4844a940c44a18998a55a tree ef45250e9d5fc9cf9d14fd106f1c6ceb91ce52d1
+2026-12-23T01:37:07Z cpu162 fetch cmp rc=0 103s: Already decompressed 9031 file(s)
+2026-12-23T01:37:15Z cpu162 fetch w rc=0 111s: Already decompressed 9031 file(s)
+2026-12-23T01:37:15Z cpu162 build begin
+2026-12-23T01:37:15Z cpu162 comparator begin (lake comparator --paranoid, inner sandbox disabled, inside sb35 nonet)
+2026-12-23T02:01:47Z cpu162 build rc=0 1472s; errors 0; sorry-warnings 0; Build completed successfully (9991 jobs)
+2026-12-23T02:02:08Z cpu162 axioms: 15/15 theorems with exactly [propext, Classical.choice, Quot.sound]; sorryAx 0
+2026-12-23T02:02:08Z cpu162 export begin (leanexport SelbergFPRS.Main -- SF.main)
+2026-12-23T02:08:30Z cpu162 leanchecker replay of our 58 modules: ok=58 bad=0
+2026-12-23T02:08:34Z cpu162 export ok 385s 4.9G 96168917 lines sha256=ca458facacc2495f
+2026-12-23T02:08:34Z cpu162 kernel conron begin
+2026-12-23T02:08:34Z cpu162 kernel nanoda begin
+2026-12-23T02:08:34Z cpu162 kernel lean begin
+2026-12-23T02:08:34Z cpu162 kernel paranoid begin
+2026-12-23T02:08:34Z cpu162 kernel conleche begin
+2026-12-23T02:08:34Z cpu162 kernel lean4lean begin
+2026-12-23T02:10:27Z cpu162 kernel conron ok 113s: con-ron: accepted 207119 declarations (--verified)
+2026-12-23T02:12:00Z cpu162 kernel nanoda ok 206s: 
+2026-12-23T02:12:22Z cpu162 kernel conleche ok 228s: con-leche: accepted 207119 declarations (--verified)
+2026-12-23T03:03:29Z cpu162 kernel lean ok 3295s: 
+2026-12-23T03:05:53Z cpu162 kernel lean4lean ok 3439s: checked 207116 declarations
+2026-12-23T03:12:56Z cpu162 kernel paranoid ok 3862s: 
+2026-12-23T05:19:22Z cpu162 comparator rc=0 13327s: Your solution is okay!
+2026-12-23T05:19:22Z cpu162 finished
